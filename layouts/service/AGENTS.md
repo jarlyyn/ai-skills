@@ -1,6 +1,6 @@
-# 文件布局
+# 代码布局
+## 目录
 * 源代码位于/src目录下
-* 测试位于/test目录下
 * 运行时数据位于/appdata目录下，程序运行时读取和生成动态文件。
 * /appdata目录加入.gitignore文件
 * 常规配置使用环境变量，并引入/.env文件便于开发和部署
@@ -10,3 +10,16 @@
 * 如果需要单独的配置文件，放在/configs目录下。无配置文件应该使用默认配置，不报错
 * /configs目录加入.gitignore文件。
 * 配置文件的范例文件放在/system/exampleconfig下，包含注释和配置范例，不得出现任何真实的key,密码和token
+* 文档文件位于/docs目录下
+* 需求文档位于/requirements目录下。
+* 不自动分析需求文档。
+* 最终可执行文件默认在/bin下，开发程序在/debug下
+* /bin和/debug目录加入.gitignore文件
+  
+## 代码适配
+* 代码中不直接读写文件，创建对应的文件IO操作接口进行操作，用于测试和扩展功能。
+* 代码默认的运行根目录在可执行文件的上一级。.env文件,appdata,resources,system,configs目录在运行根目录下。
+* 代码启动参数 -root可以指定运行根目录位置。
+* 代码启动参数 -appdata可以单独指定appdata目录位置。
+* 代码启动参数 -configs可以单独指定configs目录位置。
+* 代码启动参数 -dotenv 可以单独指定.env文件位置。
